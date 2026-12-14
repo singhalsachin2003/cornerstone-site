@@ -1,4 +1,5 @@
 /* Hallmark · shape: Stage hero (navy ground, the phone standing on the floor, cut by the edge), ruled steps, split coverage, directory of free pages, FAQ rows, closing band · genre: editorial · theme: brand (Cornerstone: Source Serif 4 and Archivo, navy and gold on warm paper) · redesign: full · posture: Restrained · v2.0.0 */
+/* Hallmark · reworded the phones cut off at the bottom edge (a fixed height, overflow hidden and a cover crop) to whole screenshots in a full bezel at their own aspect ratio · the crop hid the lower part of every screen */
 /* Hallmark · dropped "CFA® · FRM® study", "How a session works", "Coverage", "See it in under a minute", "Free on this site", "Before you install" (eyebrows) · 54 names them; each section's h2 already says it, and "See it in under a minute" stays as the line under its head */
 /* Hallmark · reworded "CFA® Programme — Levels", the paired dashes in the FAQ, and "·" in the chips, the play pill and the footer to commas, parentheses and spans · 19 and 63 name them */
 /* Hallmark · reworded the "→" and "←" glyphs on the free-page links and the top strip, and the "✓" before each trust line · 63 names glued glyphs; the trust lines are plain text now */
@@ -52,20 +53,20 @@ a { color: var(--color-link); }
 .nav a.btn { color: var(--color-accent-ink); padding-inline: var(--space-lg); white-space: nowrap; }
 .nav a.btn:hover { color: var(--color-accent-ink); }
 
-/* stage: text left, the phone and the QR standing on the floor */
-.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; padding-top: var(--space-xl); }
-.hero-text { padding-bottom: var(--space-2xl); align-self: center; }
+/* stage: text left, the whole phone and the QR beside it */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-3xl) var(--space-2xl); }
+.hero-text { align-self: center; }
 .hero h1 { color: var(--color-on-night); font-size: var(--text-display-s); max-width: 24ch; }
 .lead { font-size: var(--text-lead); line-height: 1.5; color: var(--color-on-night-2); max-width: 36em; margin: var(--space-lg) 0; }
 .ctas { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .trust { margin: var(--space-lg) 0 0; font-size: var(--text-sm); font-weight: 600; color: var(--color-on-night-2); }
-.hero-visual { display: flex; justify-content: center; align-items: flex-end; gap: var(--space-lg); }
-.phone { width: min(18rem, 100%); background: var(--color-phone); padding: var(--space-xs) var(--space-xs) 0; border-radius: 36px 36px 0 0; overflow: hidden; }
-.phone img { border-radius: 28px 28px 0 0; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; width: 100%; }
-.hero .phone { height: 34rem; }
+.hero-visual { display: flex; justify-content: center; align-items: center; gap: var(--space-lg); }
+.phone { width: min(18rem, 100%); background: var(--color-phone); padding: var(--space-xs); border-radius: 36px; }
+.phone img { display: block; width: 100%; height: auto; border-radius: 28px; }
+.hero .phone { width: min(20rem, 100%); }
 .qr { align-self: center; width: 9.5rem; padding: var(--space-sm); background: var(--color-qr); border-radius: var(--radius-card); text-align: center; color: var(--color-qr-ink); font: 700 var(--text-xs)/1.3 var(--font-body); }
 .qr img { width: 100%; height: auto; margin-bottom: var(--space-xs); }
-@media (max-width: 62rem) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .hero-text { padding-bottom: var(--space-xl); } .qr { display: none; } .hero .phone { height: 22rem; width: 15rem; } .hero-visual { justify-content: flex-start; } .nav a:not(.btn) { display: none; } }
+@media (max-width: 62rem) { .hero-grid { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-xl); } .hero-text { padding-bottom: var(--space-xl); } .qr { display: none; } .hero .phone { width: 15rem; } .hero-visual { justify-content: flex-start; } .nav a:not(.btn) { display: none; } }
 
 /* sections */
 section { padding-block: var(--space-3xl); }
@@ -75,10 +76,10 @@ section { padding-block: var(--space-3xl); }
 .alt { background: var(--color-paper-2); border-block: var(--rule-hair) solid var(--color-rule); }
 @media (max-width: 40rem) { section { padding-block: var(--space-2xl); } }
 
-/* steps: three ruled columns, the phones cropped at the bottom */
+/* steps: three ruled columns, each with the whole screenshot */
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
 .step { display: flex; flex-direction: column; gap: var(--space-lg); border-top: 2px solid var(--color-ink); padding-top: var(--space-md); }
-.step .phone { order: 2; width: min(16rem, 100%); height: 20rem; margin-inline: auto 0; }
+.step .phone { order: 2; width: min(16rem, 100%); margin-inline: auto 0; }
 .step-head { display: flex; align-items: center; gap: var(--space-sm); }
 .step-num { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); font: 700 var(--text-md)/1 var(--font-body); flex: none; }
 .step h3 { font-size: var(--text-xl); }
@@ -97,9 +98,8 @@ section { padding-block: var(--space-3xl); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0 0 var(--space-md); padding: 0; list-style: none; }
 .chips li { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); font-weight: 700; line-height: 1.1; }
 .chips li.gold { background: var(--color-accent); color: var(--color-accent-ink); }
-.duo { display: flex; gap: var(--space-md); justify-content: center; align-items: flex-end; }
-.duo .phone { width: min(14rem, 46%); height: 26rem; }
-.duo .phone:first-child { height: 22rem; }
+.duo { display: flex; gap: var(--space-md); justify-content: center; align-items: center; }
+.duo .phone { width: min(14rem, 46%); }
 @media (max-width: 62rem) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .split .duo { order: -1; } }
 
 /* video */
