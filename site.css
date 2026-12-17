@@ -160,3 +160,7 @@ footer .brand { color: var(--color-ink); }
 
 .btn:disabled, .video button:disabled { opacity: 0.5; cursor: not-allowed; }
 @media (max-width: 24rem) { .brand { font-size: var(--text-lg); gap: var(--space-xs); } .brand img { width: 32px; height: 32px; } .nav a.btn { padding-inline: var(--space-md); } }
+
+/* Hero film: one looping clip in place of the two screens. */
+.loopcard { position: relative; width: min(360px, 80vw); aspect-ratio: 4 / 5; flex: none; border-radius: 28px; overflow: hidden; background: #111b34; box-shadow: 0 40px 80px rgba(5,9,20,.45), 0 10px 24px rgba(5,9,20,.3); }
+.loopcard video { display: block; width: 100%; height: 100%; object-fit: cover; }
