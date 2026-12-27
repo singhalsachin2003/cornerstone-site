@@ -1,4 +1,6 @@
-/* Cornerstone readiness check. Runs entirely in the browser; nothing is sent anywhere.
+/* Cornerstone readiness check. The questions, scoring and result run in the browser.
+   Nothing is sent unless the visitor fills in the optional form under the result: that
+   saves their details and answers in Cornerstone's Supabase project (see SIGNUP below).
    Door A: "Should I start CFA or FRM?"  Door B: "Am I ready for exam day?" (CFA Level I). */
 (function () {
   "use strict";
@@ -46,6 +48,16 @@
     alt: { q: "In a \"2 and 20\" hedge fund fee structure, the 20 refers to:", o: ["A 20% management fee", "A 20% share of profits", "A 20-year lock-up", "A 20% hurdle rate"], a: 1 },
     pm: { q: "Two assets have a correlation below +1. The portfolio's standard deviation is:", o: ["Higher than the weighted average", "Equal to the weighted average", "Lower than the weighted average", "Always zero"], a: 2 }
   };
+
+  // Where the optional form is saved. The key is the publishable one, made to be public:
+  // it can add a sign-up through this one function and cannot read any back. The database
+  // side is supabase/readiness.sql in the CornerStone repository. Never put the secret key here.
+  var SIGNUP = {
+    url: "https://cxigwjqdoxeadkcndili.supabase.co/rest/v1/rpc/submit_readiness",
+    key: "sb_publishable_stAXAp93Bg2nqZkPHqIcng_6k5SgYU1"
+  };
+  // Saved with each sign-up as the record of what was agreed to.
+  var CONSENT = "I'm 18 or over. Cornerstone may save these details with my answers and result, and contact me by email, or on WhatsApp if I give a number, with study guidance and a reminder to retake this check.";
 
   var PACE = 90; // seconds per question, CFA Level I pace
 
@@ -235,17 +247,82 @@
 
   function fact(big, small) { return h("div", { class: "fact" }, [h("b", null, [big]), h("span", null, [small])]); }
 
-  function capture() {
-    var msg = h("small", null, ["Optional. We send the plan and one reminder to retake in 4 weeks. No calls, unsubscribe any time."]);
-    return h("div", { class: "capture" }, [
-      h("h3", null, ["Get your week-by-week plan"]),
-      h("p", null, ["Your result is already above. If you want the full plan as a PDF or on WhatsApp, leave an email or number."]),
-      h("form", { onsubmit: function (e) { e.preventDefault(); msg.textContent = "Preview only: nothing was sent. At launch this sends your plan."; } }, [
-        h("input", { type: "text", name: "contact", placeholder: "Email or WhatsApp number", "aria-label": "Email or WhatsApp number", autocomplete: "email" }),
-        h("button", { type: "submit", class: "btn btn-gold" }, ["Send my plan"])
-      ]),
-      msg
+  // What was answered, in words, so a saved row still reads correctly after the questions change.
+  function answered() {
+    var out = {};
+    steps.filter(applies).forEach(function (st) {
+      if (st.kind === "rate") out.self_rating = S.rate;
+      else if (st.kind === "quiz") {
+        out[st.id] = { topic: st.topic, chose: st.opts[S.quiz[st.id]], correct: S.quiz[st.id] === st.a };
+        if (st.timed) out[st.id].seconds = S.secs[st.id];
+      } else out[st.id] = st.opts[S.ans[st.id]];
+    });
+    return out;
+  }
+
+  function field(label, attrs) {
+    return h("label", { class: "cap-field" }, [h("span", null, [label]), h("input", attrs)]);
+  }
+
+  // res: { exam, verdict, lo, hi }
+  function capture(res) {
+    var email = field("Email", { type: "email", name: "email", autocomplete: "email", required: "", maxlength: "254" });
+    var name = field("First name (optional)", { type: "text", name: "name", autocomplete: "given-name", maxlength: "80" });
+    var phone = field("WhatsApp number (optional)", { type: "tel", name: "whatsapp", autocomplete: "tel", placeholder: "+91 98765 43210", maxlength: "24" });
+    var phoneIn = phone.querySelector("input");
+    phoneIn.addEventListener("input", function () { phoneIn.setCustomValidity(""); });
+    var consent = h("input", { type: "checkbox", name: "consent", required: "" });
+    var send = h("button", { type: "submit", class: "btn btn-gold" }, ["Save my details"]);
+    var msg = h("p", { class: "cap-msg", role: "status" });
+    var form = h("form", null, [
+      email, name, phone,
+      h("label", { class: "cap-consent" }, [consent, h("span", null, [CONSENT])]),
+      send
     ]);
+    var box = h("div", { class: "capture" }, [
+      h("h3", null, ["Want us to follow up?"]),
+      h("p", null, ["Optional: your full result and plan are already above. Leave your email and we'll keep this result, so we can send study guidance that fits it."]),
+      form, msg,
+      h("small", null, ["No calls. Ask us to stop or to delete your details at any time: ", h("a", { href: "mailto:support@groundlearn.com" }, ["support@groundlearn.com"]), ". ", h("a", { href: "https://groundlearn.com/privacy/#readiness-check" }, ["How we handle your details"]), "."])
+    ]);
+    var answers = answered();
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var tel = phoneIn.value.replace(/[^0-9+]/g, "");
+      if (phoneIn.value.trim() && !/^\+[0-9]{8,15}$/.test(tel)) {
+        phoneIn.setCustomValidity("Include the country code, for example +91 98765 43210.");
+        phoneIn.reportValidity();
+        return;
+      }
+      send.disabled = true;
+      msg.textContent = "Saving…";
+      fetch(SIGNUP.url, {
+        method: "POST",
+        headers: { apikey: SIGNUP.key, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          p_email: email.querySelector("input").value,
+          p_name: name.querySelector("input").value,
+          p_whatsapp: tel,
+          p_check: S.door,
+          p_exam: res.exam,
+          p_verdict: res.verdict,
+          p_score_low: res.lo,
+          p_score_high: res.hi,
+          p_answers: answers,
+          p_consent_text: CONSENT
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        form.remove();
+        msg.textContent = "Saved. Thank you, and good luck with your studies.";
+      }).catch(function () {
+        // Offline, or the free database is asleep: keep what was typed so it can be sent again.
+        send.disabled = false;
+        msg.textContent = "Sorry, that didn't save. Your result above isn't affected. Please try again in a few minutes.";
+      });
+    });
+    return box;
   }
 
   function actions() {
@@ -335,7 +412,7 @@
     plan.appendChild(h("li", null, [h("b", null, ["In 4 weeks: "]), "Retake this check and see your range move."]));
     root.appendChild(h("div", { class: "res-block" }, [h("h3", null, ["Your starter plan"]), plan]));
 
-    root.appendChild(capture());
+    root.appendChild(capture({ exam: exam, verdict: verdict, lo: lo, hi: hi }));
     root.appendChild(actions());
   }
 
@@ -411,7 +488,7 @@
     plan.appendChild(h("li", null, [h("b", null, ["In 3 weeks: "]), "Retake this check to see your range move."]));
     root.appendChild(h("div", { class: "res-block" }, [h("h3", null, ["Your plan for the weeks left"]), plan]));
 
-    root.appendChild(capture());
+    root.appendChild(capture({ exam: "CFA® Level I", verdict: verdict, lo: lo, hi: hi }));
     root.appendChild(actions());
   }
 

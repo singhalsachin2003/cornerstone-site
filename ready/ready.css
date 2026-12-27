@@ -106,10 +106,17 @@
 .capture { margin-top: var(--space-xl); padding: var(--space-lg); border-radius: 12px; background: var(--color-night); color: var(--color-on-night-2); }
 .capture h3 { color: var(--color-on-night); font-size: var(--text-xl); margin-bottom: var(--space-xs); }
 .capture p { font-size: var(--text-md); margin-bottom: var(--space-md); }
-.capture form { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
-.capture input { flex: 1 1 14rem; min-height: 48px; padding: 0 var(--space-md); border-radius: var(--radius-pill); border: 1.5px solid var(--color-night-rule); background: var(--color-night-2); color: var(--color-on-night); }
-.capture input::placeholder { color: var(--color-on-night-2); }
-.capture small { display: block; margin-top: var(--space-sm); font-size: var(--text-xs); }
+.capture form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-md); }
+.cap-field span { display: block; margin-bottom: var(--space-xs); font-size: var(--text-sm); color: var(--color-on-night); }
+.cap-field input { width: 100%; min-height: 48px; padding: 0 var(--space-md); border-radius: var(--radius-pill); border: 1.5px solid var(--color-night-rule); background: var(--color-night-2); color: var(--color-on-night); font: inherit; }
+.cap-field input::placeholder { color: var(--color-on-night-2); }
+.cap-consent { grid-column: 1 / -1; display: flex; gap: var(--space-sm); align-items: flex-start; font-size: var(--text-sm); line-height: 1.5; }
+.cap-consent input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--color-accent); }
+.capture form .btn { justify-self: start; }
+.capture .cap-msg { margin: var(--space-md) 0 0; color: var(--color-on-night); }
+.capture .cap-msg:empty { display: none; }
+.capture small { display: block; margin-top: var(--space-md); font-size: var(--text-xs); }
+.capture small a { color: inherit; }
 .res-actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-lg); }
 
 /* comparison */
