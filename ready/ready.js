@@ -35,7 +35,7 @@
     { k: "pm", n: "Portfolio management", w: 10 }
   ];
 
-  // One original question per topic for the preview.
+  // One original question per topic.
   var LEVEL1 = {
     eth: { q: "A client gives a charterholder a valuable gift to thank them for last year's strong returns. What should the charterholder do?", o: ["Accept it; no action is needed", "Disclose it to their employer", "Refuse it in every case", "Report it to the regulator"], a: 1 },
     qm: { q: "A loan charges 12% a year, compounded monthly. The effective annual rate is closest to:", o: ["12.00%", "12.36%", "12.68%", "13.00%"], a: 2 },
@@ -452,7 +452,7 @@
     root.appendChild(h("div", { class: "res-head" }, [
       h("div", null, [
         h("h2", null, ["Your exam readiness"]),
-        h("p", null, ["Weighted by the published topic weights, you scored about " + score + "% today. With one question per topic in this preview, read it as a range."]),
+        h("p", null, ["Weighted by the published topic weights, you scored about " + score + "% today. With one question per topic, read it as a range."]),
         h("p", null, [h("b", null, ["Your time: "]), weeksLeft + " weeks at " + hpw + " hours is about " + capacity + " hours. You'd need around " + needed + " more to reach the usual 300."]),
         h("p", null, [h("b", null, ["Your pace: "]), nSecs ? (avg + " seconds a question, against 90 on exam day." + (avg > PACE ? " Practise under a timer." : " Good.")) : "Not measured."])
       ]),

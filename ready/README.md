@@ -4,7 +4,7 @@ A new page for cornerstone.groundlearn.com with a free CFA/FRM readiness check. 
 
 - Branch: `readiness-checker` (only adds files under `ready/`; nothing outside that folder changes)
 - Live preview of the design: shared separately as a link
-- Status: design and logic are done. Content needs expert review before launch (see the checklist below)
+- Status: launched on 27 December 2026, linked from the home page and open to search
 
 ## Files
 
@@ -44,9 +44,9 @@ Both results end with an optional form: email, first name, WhatsApp number and a
 
 - [ ] **Content review.** A CFA charterholder or FRM holder checks every question, answer and the eligibility wording. The questions are original samples, not exam questions.
 - [ ] **Question bank.** Grow to 3 questions per topic (30 for Check B) and pick at random so retakes differ. The scoring already averages per topic, so only the data needs to change.
-- [ ] **Remove `noindex`.** Delete `<meta name="robots" content="noindex">` in `ready/index.html`.
-- [ ] **Sitemap.** Add `https://cornerstone.groundlearn.com/ready/` to `sitemap.xml`.
-- [ ] **Link it.** Add "Readiness check" to the home page nav and footer, and a tile in the "Start studying before you install" section.
+- [x] **Remove `noindex`.** Done.
+- [x] **Sitemap.** Done.
+- [x] **Link it.** A flashing band at the top of the home page, the nav, the footer, and a tile in "Start studying before you install".
 - [x] **Email/WhatsApp capture.** Saved to Supabase, with a privacy line and stored consent. The result never depends on it.
 - [x] **Analytics.** The page loads the same Cloudflare Web Analytics beacon as the home page. No events are tracked.
 - [ ] **Share card.** Optional: render the result card (`.rc`) to an image for an "Share my result" button.
