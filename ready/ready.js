@@ -286,7 +286,7 @@
       h("h3", null, ["Want us to follow up?"]),
       h("p", null, ["Optional: your full result and plan are already above. Leave your email and we'll keep this result, so we can send study guidance that fits it."]),
       form, msg,
-      h("small", null, ["No calls. Ask us to stop or to delete your details at any time: ", h("a", { href: "mailto:support@groundlearn.com" }, ["support@groundlearn.com"]), ". ", h("a", { href: "https://groundlearn.com/privacy/" }, ["How we handle your details"]), "."])
+      h("small", null, ["No calls. Ask us to stop or to delete your details at any time: ", h("a", { href: "mailto:support@groundlearn.com" }, ["support@groundlearn.com"]), ". ", h("a", { href: "https://groundlearn.com/privacy/#readiness-check" }, ["How we handle your details"]), "."])
     ]);
     var answers = answered();
 
