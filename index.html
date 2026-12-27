@@ -22,7 +22,31 @@
 <link rel="preload" href="assets/serif-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Change the number when site.css changes, or returning visitors get the new page with the old styles for 10 minutes. -->
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
+<style>
+/* In the page, not in site.css, so a browser that has saved an older site.css can never show the
+   banner as plain text. Hex colours, so an older Safari draws it too. */
+/* The flashing banner for the readiness check. One flash every 1.2 seconds: under the accessibility
+   limit of three a second. It holds still under the pointer or keyboard focus, and for anyone
+   whose device asks for reduced motion. The colours are fixed, because it is gold in both themes. */
+.ready-band { --rb-gold: #ddb868; --rb-ink: #16233b; --rb-red: #9b3b34;
+  display: flex; align-items: center; justify-content: center; gap: var(--space-md) var(--space-xl); padding: var(--space-lg) var(--gutter); background: var(--rb-gold); color: var(--rb-ink); text-decoration: none; }
+.ready-band:hover { color: var(--rb-ink); text-decoration: none; }
+.ready-band:focus-visible { outline: 3px solid var(--rb-ink); outline-offset: -6px; }
+.ready-copy { max-width: 46rem; }
+.ready-title { display: block; font: 600 clamp(1.5rem, 2.4vw + 0.75rem, 2.5rem)/1.15 var(--font-display); }
+.ready-sub { display: block; margin-top: var(--space-xs); font-size: 1.0625rem; line-height: 1.45; }
+.ready-new { display: inline-block; vertical-align: middle; margin-right: 0.3em; padding: 0.35em 0.8em; border-radius: 999px; background: var(--rb-red); color: #faf8f5; font: 700 1rem/1 var(--font-body); }
+.ready-go { flex: none; display: inline-flex; align-items: center; min-height: 56px; padding: 0 var(--space-lg); border-radius: 999px; background: var(--rb-ink); color: #faf8f5; font: 700 1.125rem/1.1 var(--font-body); }
+@media (max-width: 48rem) { .ready-band { flex-direction: column; align-items: flex-start; } }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ready-flash { 0%, 100% { background-color: var(--rb-gold); } 50% { background-color: #fff1c4; } }
+  @keyframes ready-blink { 0%, 55% { opacity: 1; } 65%, 90% { opacity: 0; } 100% { opacity: 1; } }
+  .ready-band { animation: ready-flash 1.2s ease-in-out infinite; }
+  .ready-new { animation: ready-blink 1.2s linear infinite; }
+  .ready-band:hover, .ready-band:focus-visible, .ready-band:hover .ready-new, .ready-band:focus-visible .ready-new { animation: none; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
