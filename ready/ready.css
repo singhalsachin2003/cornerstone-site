@@ -129,3 +129,4 @@
 .compare thead .us { color: var(--color-ink); }
 .fact span { display: block; margin-top: var(--space-xs); line-height: 1.4; }
 @media (max-width: 40rem) { .ck-q { font-size: var(--text-xl); } .ck-timer { font-size: var(--text-sm); } }
+@media (max-width: 40rem) { .gap-map { font-size: var(--text-sm); } .gap-map th, .gap-map td { padding: var(--space-xs) 4px; } .gap-map .bar { min-width: 2.5rem; } }
