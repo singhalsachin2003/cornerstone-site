@@ -122,3 +122,7 @@
 .compare thead .us { color: var(--color-ink); }
 .fact span { display: block; margin-top: var(--space-xs); line-height: 1.4; }
 @media (max-width: 40rem) { .ck-q { font-size: var(--text-xl); } .ck-timer { font-size: var(--text-sm); } }
+.capture .consent { display: flex; gap: var(--space-sm); align-items: flex-start; margin-top: var(--space-md); font-size: var(--text-sm); line-height: 1.45; cursor: pointer; }
+.capture .consent input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--color-accent); }
+.capture .consent a { color: var(--color-accent); }
+@media (max-width: 40rem) { .gap-map { font-size: var(--text-sm); } .gap-map th, .gap-map td { padding: var(--space-xs) 4px; } .gap-map .bar { min-width: 2.5rem; } }

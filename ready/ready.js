@@ -1,5 +1,5 @@
 /* Cornerstone readiness check. Runs entirely in the browser; nothing is sent anywhere.
-   Door A: "Should I start CFA or FRM?"  Door B: "Am I ready for exam day?" (CFA Level I). */
+   Door A: "Should I start the CFA Program or the FRM exam?"  Door B: "Am I ready for exam day?" (CFA Level I). */
 (function () {
   "use strict";
   var root = document.getElementById("checker");
@@ -9,42 +9,43 @@
 
   // Foundation questions: original, written for this check.
   var FOUNDATION = [
-    { t: "Time value of money", q: "You invest ₹10,000 at 8% a year, compounded annually. What is it worth after 2 years?", o: ["₹11,600", "₹11,664", "₹11,800", "₹12,000"], a: 1 },
-    { t: "Returns", q: "A share rises 10% one year and falls 10% the next. Overall, the investor is:", o: ["Back where they started", "Down 1%", "Up 1%", "Down 10%"], a: 1 },
-    { t: "Financial statements", q: "Revenue is ₹500, cost of goods sold ₹300 and operating expenses ₹120. What is operating profit?", o: ["₹80", "₹200", "₹120", "₹380"], a: 0 },
-    { t: "Bonds", q: "Market interest rates rise. What usually happens to the price of an existing fixed-rate bond?", o: ["It rises", "It falls", "It stays the same", "It depends only on the coupon"], a: 1 },
-    { t: "Time value of money", q: "At 10% a year, what is ₹1,100 received one year from now worth today?", o: ["₹990", "₹1,000", "₹1,010", "₹1,100"], a: 1 },
-    { t: "Financial statements", q: "A company has assets of ₹800 and liabilities of ₹500. What is its equity?", o: ["₹1,300", "₹500", "₹300", "₹800"], a: 2 },
-    { t: "Statistics", q: "Standard deviation of returns is most often used to measure:", o: ["Average return", "Risk, or how spread out returns are", "Total profit", "Liquidity"], a: 1 },
-    { t: "Economics", q: "A central bank raises its policy rate. The usual first effect is that borrowing becomes:", o: ["Cheaper", "More expensive", "Unaffected", "Tax-free"], a: 1 }
+    { t: "Time value of money", q: "You invest ₹10,000 at 8% a year, compounded annually. What is it worth after 2 years?", o: ["₹11,600", "₹11,664", "₹12,000"], a: 1 },
+    { t: "Returns", q: "A share rises 10% one year and falls 10% the next. Overall, the investor is:", o: ["Back where they started", "Down 1%", "Up 1%"], a: 1 },
+    { t: "Financial statements", q: "Revenue is ₹500, cost of goods sold ₹300 and operating expenses ₹120. What is operating profit?", o: ["₹80", "₹200", "₹380"], a: 0 },
+    { t: "Bonds", q: "Market interest rates rise. What usually happens to the price of an existing fixed-rate bond?", o: ["It rises", "It falls", "It stays the same"], a: 1 },
+    { t: "Time value of money", q: "At 10% a year, what is ₹1,100 received one year from now worth today?", o: ["₹990", "₹1,000", "₹1,100"], a: 1 },
+    { t: "Financial statements", q: "A company has assets of ₹800 and liabilities of ₹500. What is its equity?", o: ["₹1,300", "₹500", "₹300"], a: 2 },
+    { t: "Statistics", q: "Standard deviation of returns is most often used to measure:", o: ["Average return", "Risk, or how spread out returns are", "Liquidity"], a: 1 },
+    { t: "Economics", q: "A central bank raises its policy rate. The usual first effect is that borrowing becomes:", o: ["Cheaper", "More expensive", "Unaffected"], a: 1 }
   ];
 
-  // CFA Level I topics with midpoint exam weights (%), from the published weight ranges.
+  // CFA Level I topics with midpoint weights (%) from the published 2027 topic weight ranges:
+  // https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam (checked Dec 2026).
   var TOPICS = [
-    { k: "eth", n: "Ethics", w: 17.5 },
-    { k: "qm", n: "Quantitative methods", w: 7.5 },
+    { k: "eth", n: "Ethical and professional standards", w: 12.5 },
+    { k: "qm", n: "Quantitative methods", w: 12.5 },
     { k: "eco", n: "Economics", w: 7.5 },
     { k: "fsa", n: "Financial statement analysis", w: 12.5 },
-    { k: "ci", n: "Corporate issuers", w: 7.5 },
-    { k: "eq", n: "Equity", w: 12.5 },
+    { k: "ci", n: "Corporate finance", w: 7.5 },
+    { k: "eq", n: "Equities", w: 12.5 },
     { k: "fi", n: "Fixed income", w: 12.5 },
-    { k: "der", n: "Derivatives", w: 6.5 },
-    { k: "alt", n: "Alternative investments", w: 8.5 },
-    { k: "pm", n: "Portfolio management", w: 10 }
+    { k: "der", n: "Derivatives and risk management", w: 7.5 },
+    { k: "alt", n: "Alternative investments", w: 7.5 },
+    { k: "pm", n: "Portfolio construction", w: 10 }
   ];
 
-  // One original question per topic for the preview.
+  // One original question per topic for the preview. Three options each, as on the Level I exam.
   var LEVEL1 = {
-    eth: { q: "A client gives a charterholder a valuable gift to thank them for last year's strong returns. What should the charterholder do?", o: ["Accept it; no action is needed", "Disclose it to their employer", "Refuse it in every case", "Report it to the regulator"], a: 1 },
-    qm: { q: "A loan charges 12% a year, compounded monthly. The effective annual rate is closest to:", o: ["12.00%", "12.36%", "12.68%", "13.00%"], a: 2 },
-    eco: { q: "Price elasticity of demand is −2. If price rises 5%, quantity demanded changes by about:", o: ["−2.5%", "−5%", "−10%", "+10%"], a: 2 },
-    fsa: { q: "When prices are rising, which inventory method usually reports the higher gross profit?", o: ["FIFO", "LIFO", "Weighted average", "They are always equal"], a: 0 },
-    ci: { q: "Equity is 60% of capital at a 12% cost; debt is 40% at 8% before tax; the tax rate is 25%. The WACC is:", o: ["9.6%", "10.4%", "10.0%", "8.8%"], a: 0 },
-    eq: { q: "Next year's dividend is ₹5, required return is 10% and dividends grow 5% a year forever. The share is worth:", o: ["₹50", "₹100", "₹105", "₹33"], a: 1 },
-    fi: { q: "A bond has a modified duration of 6. If its yield rises by 1 percentage point, its price changes by about:", o: ["+6%", "−1%", "−6%", "−0.6%"], a: 2 },
-    der: { q: "The buyer of a call option has:", o: ["The obligation to buy", "The right, but not the obligation, to buy", "The right to sell", "The obligation to sell"], a: 1 },
-    alt: { q: "In a \"2 and 20\" hedge fund fee structure, the 20 refers to:", o: ["A 20% management fee", "A 20% share of profits", "A 20-year lock-up", "A 20% hurdle rate"], a: 1 },
-    pm: { q: "Two assets have a correlation below +1. The portfolio's standard deviation is:", o: ["Higher than the weighted average", "Equal to the weighted average", "Lower than the weighted average", "Always zero"], a: 2 }
+    eth: { q: "A client gives a charterholder a valuable gift to thank them for last year's strong returns. What should the charterholder do?", o: ["Accept it; no action is needed", "Disclose it to their employer", "Report it to the regulator"], a: 1 },
+    qm: { q: "A loan charges 12% a year, compounded monthly. The effective annual rate is closest to:", o: ["12.00%", "12.36%", "12.68%"], a: 2 },
+    eco: { q: "Price elasticity of demand is −2. If price rises 5%, quantity demanded changes by about:", o: ["−2.5%", "−5%", "−10%"], a: 2 },
+    fsa: { q: "When prices are rising, which inventory method usually reports the higher gross profit?", o: ["FIFO", "LIFO", "Weighted average"], a: 0 },
+    ci: { q: "Equity is 60% of capital at a 12% cost; debt is 40% at 8% before tax; the tax rate is 25%. The WACC is:", o: ["9.6%", "10.4%", "8.8%"], a: 0 },
+    eq: { q: "Next year's dividend is ₹5, required return is 10% and dividends grow 5% a year forever. The share is worth:", o: ["₹50", "₹100", "₹105"], a: 1 },
+    fi: { q: "A bond has a modified duration of 6. If its yield rises by 1 percentage point, its price changes by about:", o: ["+6%", "−1%", "−6%"], a: 2 },
+    der: { q: "The buyer of a call option has:", o: ["The obligation to buy", "The right, but not the obligation, to buy", "The right to sell"], a: 1 },
+    alt: { q: "In a \"2 and 20\" hedge fund fee structure, the 20 refers to:", o: ["A 20% management fee", "A 20% share of profits", "A 20% hurdle rate"], a: 1 },
+    pm: { q: "Two assets have a correlation below +1. The portfolio's standard deviation is:", o: ["Higher than the weighted average", "Equal to the weighted average", "Lower than the weighted average"], a: 2 }
   };
 
   var PACE = 90; // seconds per question, CFA Level I pace
@@ -87,8 +88,8 @@
   function stepsA() {
     var list = [
       choice("status", "Eligibility", "Where are you right now?", "This decides when you can sit Level I or Part I.", ["Student, still studying", "I have a bachelor's degree", "Working, without a degree"]),
-      choice("grad", "Eligibility", "When do you finish your degree?", "CFA lets students sit Level I if the exam falls within 23 months of graduating.", ["Within the next 12 months", "In 12 to 23 months", "More than 23 months away"]),
-      choice("work", "Eligibility", "How much paid work experience do you have?", "Without a degree, CFA needs 4,000 hours over at least three years.", ["Less than 3 years", "3 years or more"]),
+      choice("grad", "Eligibility", "When do you finish your degree?", "Students can sit CFA® Level I if the exam window is 23 months or less before their graduation month.", ["Within the next 12 months", "In 12 to 23 months", "More than 23 months away"]),
+      choice("work", "Eligibility", "How much paid work experience do you have?", "Without a degree, the CFA® Program asks for 4,000 hours of work and/or higher education over at least three sequential years.", ["Less than 3 years", "3 years or more"]),
       choice("goal", "Fit", "Which kind of role do you want most?", null, ["Equity research, investments or portfolio management", "Risk management, treasury or bank risk", "Not sure yet, finance in general"]),
       choice("maths", "Fit", "How comfortable are you with numbers?", null, ["I avoid maths when I can", "Fine with the basics", "Comfortable with stats and formulas"])
     ];
@@ -103,7 +104,7 @@
     var list = [
       choice("weeks", "Your exam", "How many weeks until your Level I exam?", null, ["4 or fewer", "About 8", "About 12", "16 or more"]),
       choice("hours", "Your exam", "How many hours a week are you studying?", null, ["About 5", "About 10", "About 15", "20 or more"]),
-      choice("done", "Your exam", "Roughly how many hours have you studied so far?", "CFA Institute suggests around 300 hours a level.", ["Under 50", "50 to 150", "150 to 250", "Over 250"]),
+      choice("done", "Your exam", "Roughly how many hours have you studied so far?", "CFA Institute says successful candidates report over 300 hours a level on average.", ["Under 50", "50 to 150", "150 to 250", "Over 250"]),
       choice("mocks", "Your exam", "How many full mock exams have you taken?", null, ["None yet", "One", "Two or more"]),
       { id: "rate", stage: "Self-rating", kind: "rate" }
     ];
@@ -138,7 +139,7 @@
       h("h2", null, ["Which sounds like you?"]),
       h("p", null, ["Both checks are free and show your result on this page."]),
       h("div", { class: "ck-pick" }, [
-        h("button", { type: "button", onclick: function () { start("a"); focusTop(); } }, [h("b", null, ["I'm thinking of starting"]), "Eligibility, CFA or FRM, foundation check, study hours. About 15 minutes."]),
+        h("button", { type: "button", onclick: function () { start("a"); focusTop(); } }, [h("b", null, ["I'm thinking of starting"]), "Eligibility, CFA® Program or FRM® exam, foundation check, study hours. About 15 minutes."]),
         h("button", { type: "button", onclick: function () { start("b"); focusTop(); } }, [h("b", null, ["I'm registered for Level I"]), "Self-rating, a timed quiz and a gap map for your weeks left. About 20 minutes."])
       ])
     ]));
@@ -236,14 +237,17 @@
   function fact(big, small) { return h("div", { class: "fact" }, [h("b", null, [big]), h("span", null, [small])]); }
 
   function capture() {
-    var msg = h("small", null, ["Optional. We send the plan and one reminder to retake in 4 weeks. No calls, unsubscribe any time."]);
+    var msg = h("small", null, ["Optional. Your result above doesn't need this."]);
+    var send = h("button", { type: "submit", class: "btn btn-gold", disabled: "" }, ["Send my plan"]);
+    var ok = h("input", { type: "checkbox", id: "cap-consent", required: "", onchange: function () { send.disabled = !ok.checked; } });
     return h("div", { class: "capture" }, [
       h("h3", null, ["Get your week-by-week plan"]),
       h("p", null, ["Your result is already above. If you want the full plan as a PDF or on WhatsApp, leave an email or number."]),
-      h("form", { onsubmit: function (e) { e.preventDefault(); msg.textContent = "Preview only: nothing was sent. At launch this sends your plan."; } }, [
-        h("input", { type: "text", name: "contact", placeholder: "Email or WhatsApp number", "aria-label": "Email or WhatsApp number", autocomplete: "email" }),
-        h("button", { type: "submit", class: "btn btn-gold" }, ["Send my plan"])
+      h("form", { onsubmit: function (e) { e.preventDefault(); if (!ok.checked) return; msg.textContent = "Preview only: nothing was sent. At launch this sends your plan."; } }, [
+        h("input", { type: "text", id: "cap-contact", name: "contact", placeholder: "Email or WhatsApp number", "aria-label": "Email or WhatsApp number", autocomplete: "email" }),
+        send
       ]),
+      h("label", { class: "consent", for: "cap-consent" }, [ok, h("span", { html: 'Send me my plan and one reminder to retake the check in 4 weeks. I can unsubscribe any time. See the <a href="https://groundlearn.com/privacy/">privacy policy</a>.' })]),
       msg
     ]);
   }
@@ -275,24 +279,25 @@
 
     // Which exam fits.
     var goal = S.ans.goal, exam, why;
-    if (goal === 0) { exam = "CFA® Level I"; why = "Your goal is research and investments, which is what CFA is built around."; }
-    else if (goal === 1) { exam = "FRM® Part I"; why = "Your goal is risk, which is what FRM is built around. It is also shorter, with two parts."; }
-    else { exam = "CFA® Level I"; why = "CFA is the broader of the two. If risk turns out to be your thing, FRM is a natural second step."; }
+    if (goal === 0) { exam = "CFA® Level I"; why = "Your goal is research and investments, which is what the CFA® Program is built around."; }
+    else if (goal === 1) { exam = "FRM® Part I"; why = "Your goal is risk, which is what the FRM® certification is built around. It has two exam parts rather than three levels."; }
+    else { exam = "CFA® Level I"; why = "The CFA® Program is the broader of the two. If risk turns out to be your thing, the FRM® exam is a natural second step."; }
     var isCFA = exam.indexOf("CFA") === 0;
 
     // Eligibility (CFA has entry rules; FRM has none to sit the exam).
     var elig, eligOK = true;
-    if (!isCFA) elig = "FRM has no entry requirement to sit Part I. You need two years of relevant work to be certified after passing.";
+    if (!isCFA) elig = "GARP lists no educational or professional prerequisites to register for the FRM® exam. Certification needs two years of full-time risk work.";
     else if (S.ans.status === 1) elig = "You can register for Level I now.";
     else if (S.ans.status === 0 && S.ans.grad !== 2) elig = "You can register for any Level I window that falls within 23 months of your graduation.";
-    else if (S.ans.status === 0) { eligOK = false; elig = "Not yet. You become eligible once your exam would fall within 23 months of graduating."; }
-    else if (S.ans.work === 1) elig = "Your work experience should qualify you. Check the 4,000-hour rule on the CFA Institute site.";
-    else { eligOK = false; elig = "Not yet for CFA. You need a degree, or 4,000 work hours over three years. FRM has no entry requirement, so it could come first."; }
+    else if (S.ans.status === 0) { eligOK = false; elig = "Not yet. You can register once a Level I window is 23 months or less before your graduation month."; }
+    else if (S.ans.work === 1) elig = "Your work experience may qualify you. Check the 4,000-hour rule on the CFA Institute site, which can ask for proof.";
+    else { eligOK = false; elig = "Not yet for the CFA® Program. You need a degree, or 4,000 hours of work and/or higher education over three sequential years. The FRM® exam has no prerequisites to register, so it could come first."; }
 
     // Verdict and hours.
     var hpw = HPW[S.ans.hours] || 10;
     var sprint = pct >= 75 ? 0 : pct >= 50 ? 25 : 45;
-    var examHours = isCFA ? 300 : 250;
+    // CFA Institute: successful candidates report 300+ hours a level. GARP FAQ: about 240 hours (2015 candidate survey).
+    var examHours = isCFA ? 300 : 240;
     var weeks = Math.ceil((examHours + sprint) / hpw);
     var verdict;
     if (!eligOK) verdict = "Wait until you're eligible, and build foundations now";
@@ -303,7 +308,7 @@
     var strong = [], weak = [];
     Object.keys(byTopic).forEach(function (t) { (byTopic[t][0] === byTopic[t][1] ? strong : weak).push(t); });
 
-    var mathsNote = S.ans.maths === 0 ? " You said you avoid maths: both exams are about a third numbers, so start the sprint with time value of money." : "";
+    var mathsNote = S.ans.maths === 0 ? " You said you avoid maths: both exams involve a lot of calculation, so start the sprint with time value of money." : "";
 
     root.appendChild(h("div", { class: "res-head" }, [
       h("div", null, [
@@ -330,7 +335,7 @@
 
     var plan = h("ol", { class: "plan" });
     if (sprint) plan.appendChild(h("li", null, [h("b", null, ["Weeks 1 to " + Math.ceil(sprint / hpw) + ": "]), "Foundation sprint on " + (weak.length ? weak.join(", ").toLowerCase() : "time value of money and statements") + "."]));
-    plan.appendChild(h("li", null, [h("b", null, ["Then: "]), "Register for the window " + Math.round(weeks / 4.3) + " or more months out, and follow the published topic weights."]));
+    plan.appendChild(h("li", null, [h("b", null, ["Then: "]), "Register for a window " + Math.round(weeks / 4.3) + " or more months out, and follow the published topic weights."]));
     plan.appendChild(h("li", null, [h("b", null, ["Every day: "]), "Five questions in the Cornerstone app, so the habit starts before the heavy reading."]));
     plan.appendChild(h("li", null, [h("b", null, ["In 4 weeks: "]), "Retake this check and see your range move."]));
     root.appendChild(h("div", { class: "res-block" }, [h("h3", null, ["Your starter plan"]), plan]));
@@ -376,7 +381,7 @@
       h("div", null, [
         h("h2", null, ["Your exam readiness"]),
         h("p", null, ["Weighted by the published topic weights, you scored about " + score + "% today. With one question per topic in this preview, read it as a range."]),
-        h("p", null, [h("b", null, ["Your time: "]), weeksLeft + " weeks at " + hpw + " hours is about " + capacity + " hours. You'd need around " + needed + " more to reach the usual 300."]),
+        h("p", null, [h("b", null, ["Your time: "]), weeksLeft + " weeks at " + hpw + " hours is about " + capacity + " hours. You'd need around " + needed + " more to reach the 300 hours successful candidates report on average."]),
         h("p", null, [h("b", null, ["Your pace: "]), nSecs ? (avg + " seconds a question, against 90 on exam day." + (avg > PACE ? " Practise under a timer." : " Good.")) : "Not measured."])
       ]),
       card("CFA® Level I", verdict, lo, hi, [
