@@ -234,15 +234,17 @@
   /* ---------- results ---------- */
   var HPW = [5, 10, 15, 20];
 
-  function card(exam, verdict, lo, hi, rows) {
+  // Shows the score on this short check only. lo and hi are still saved with a sign-up for comparison.
+  function card(exam, verdict, score, rows) {
     var list = h("ul", { class: "rc-list" });
     rows.forEach(function (r) { list.appendChild(h("li", null, [h("b", null, [r[0]]), h("span", null, [r[1]])])); });
     return h("div", { class: "rc" }, [
       h("div", { class: "rc-top" }, [h("span", null, [exam]), h("span", null, ["Cornerstone check"])]),
       h("p", { class: "rc-verdict" }, [verdict]),
-      h("div", { class: "rc-meter", "aria-hidden": "true" }, [h("i", { style: "--lo:" + lo + "%;--hi:" + hi + "%" })]),
-      h("p", { class: "rc-range" }, ["Readiness today: ", h("b", null, [lo + " to " + hi + "%"])]),
-      list
+      h("div", { class: "rc-meter", "aria-hidden": "true" }, [h("i", { style: "--lo:" + clamp(score - 2, 0, 96) + "%;--hi:" + clamp(score + 2, 4, 100) + "%" })]),
+      h("p", { class: "rc-range" }, ["Score on this short check: ", h("b", null, [score + "%"])]),
+      list,
+      h("p", { class: "rc-note" }, ["A self-check with a few questions. Not a prediction of your exam result."])
     ]);
   }
 
@@ -284,7 +286,7 @@
       h("h3", null, ["Want us to follow up?"]),
       h("p", null, ["Optional: your full result and plan are already above. Leave your email and we'll keep this result, so we can send study guidance that fits it."]),
       form, msg,
-      h("small", null, ["No calls. Ask us to stop or to delete your details at any time: ", h("a", { href: "mailto:support@groundlearn.com" }, ["support@groundlearn.com"]), ". ", h("a", { href: "https://groundlearn.com/privacy/#readiness-check" }, ["How we handle your details"]), "."])
+      h("small", null, ["No calls. Ask us to stop or to delete your details at any time: ", h("a", { href: "mailto:support@groundlearn.com" }, ["support@groundlearn.com"]), ". ", h("a", { href: "https://groundlearn.com/privacy/" }, ["How we handle your details"]), "."])
     ]);
     var answers = answered();
 
@@ -360,9 +362,9 @@
 
     // Eligibility (CFA has entry rules; FRM has none to sit the exam).
     var elig, eligOK = true;
-    if (!isCFA) elig = "GARP lists no educational or professional prerequisites to register for the FRM® exam. Certification needs two years of full-time risk work.";
+    if (!isCFA) elig = "The FRM® exam has no educational or professional prerequisites to register. Certification also needs two years of full-time risk work experience.";
     else if (S.ans.status === 1) elig = "You can register for Level I now.";
-    else if (S.ans.status === 0 && S.ans.grad !== 2) elig = "You can register for any Level I window that falls within 23 months of your graduation.";
+    else if (S.ans.status === 0 && S.ans.grad !== 2) elig = "You can register for a Level I window that is 23 months or less before your graduation month.";
     else if (S.ans.status === 0) { eligOK = false; elig = "Not yet. You can register once a Level I window is 23 months or less before your graduation month."; }
     else if (S.ans.work === 1) elig = "Your work experience may qualify you. Check the 4,000-hour rule on the CFA Institute site, which can ask for proof.";
     else { eligOK = false; elig = "Not yet for the CFA® Program. You need a degree, or 4,000 hours of work and/or higher education over three sequential years. The FRM® exam has no prerequisites to register, so it could come first."; }
@@ -374,10 +376,10 @@
     var examHours = isCFA ? 300 : 240;
     var weeks = Math.ceil((examHours + sprint) / hpw);
     var verdict;
-    if (!eligOK) verdict = "Wait until you're eligible, and build foundations now";
-    else if (pct >= 75) verdict = "Start now";
-    else if (pct >= 50) verdict = "Start after a 4-week foundation sprint";
-    else verdict = "Do a 6 to 8 week foundation course first";
+    if (!eligOK) verdict = "Suggested next step: build foundations while you wait to be eligible";
+    else if (pct >= 75) verdict = "Suggested next step: you could move on to the main syllabus";
+    else if (pct >= 50) verdict = "Suggested next step: about 4 weeks of foundations first";
+    else verdict = "Suggested next step: about 6 to 8 weeks of foundations first";
 
     var strong = [], weak = [];
     Object.keys(byTopic).forEach(function (t) { (byTopic[t][0] === byTopic[t][1] ? strong : weak).push(t); });
@@ -391,17 +393,17 @@
         h("p", null, [h("b", null, ["Eligibility: "]), elig]),
         h("p", null, ["You answered " + right + " of " + FOUNDATION.length + " foundation questions correctly." + mathsNote])
       ]),
-      card(exam, verdict, lo, hi, [
+      card(exam, verdict, pct, [
         ["Strong", strong.length ? strong.slice(0, 2).join(", ") : "Still building"],
         ["Fix first", weak.length ? weak.slice(0, 2).join(", ") : "Nothing major"],
-        ["Your pace", hpw + " hrs a week, about " + weeks + " weeks to exam-ready"]
+        ["Your pace", hpw + " hrs a week is about " + weeks + " weeks of study"]
       ])
     ]));
 
     root.appendChild(h("div", { class: "res-block" }, [
       h("h3", null, ["The numbers for your week"]),
       h("div", { class: "facts" }, [
-        fact(String(examHours + sprint), "hours to exam-ready, including " + sprint + " for foundations"),
+        fact(String(examHours + sprint), "study hours, based on what candidates report on average, including " + sprint + " for foundations"),
         fact(String(weeks), "weeks at " + hpw + " hours a week"),
         fact(Math.round(weeks / 4.3) + " months", "so pick an exam window at least this far away")
       ])
@@ -411,7 +413,7 @@
     if (sprint) plan.appendChild(h("li", null, [h("b", null, ["Weeks 1 to " + Math.ceil(sprint / hpw) + ": "]), "Foundation sprint on " + (weak.length ? weak.join(", ").toLowerCase() : "time value of money and statements") + "."]));
     plan.appendChild(h("li", null, [h("b", null, ["Then: "]), "Register for a window " + Math.round(weeks / 4.3) + " or more months out, and follow the published topic weights."]));
     plan.appendChild(h("li", null, [h("b", null, ["Every day: "]), "Five questions in the Cornerstone app, so the habit starts before the heavy reading."]));
-    plan.appendChild(h("li", null, [h("b", null, ["In 4 weeks: "]), "Retake this check and see your range move."]));
+    plan.appendChild(h("li", null, [h("b", null, ["In 4 weeks: "]), "Retake this check and see how your score changes."]));
     root.appendChild(h("div", { class: "res-block" }, [h("h3", null, ["Your starter plan"]), plan]));
 
     root.appendChild(capture({ exam: exam, verdict: verdict, lo: lo, hi: hi }));
@@ -440,11 +442,11 @@
     var avg = nSecs ? Math.round(totalSecs / nSecs) : 0;
 
     var verdict;
-    if (score >= 70 && capacity >= needed * 0.5) verdict = "On track. Keep going and add mocks";
-    else if (score >= 70) verdict = "Strong, but short on hours. Protect more study time";
-    else if (score >= 55) verdict = "Borderline. Doable with a focused plan";
-    else if (capacity >= needed) verdict = "Behind, but you can catch up";
-    else verdict = "Consider moving to a later window";
+    if (score >= 70 && capacity >= needed * 0.5) verdict = "Suggested focus: keep going and add full mocks";
+    else if (score >= 70) verdict = "Suggested focus: protect more study time";
+    else if (score >= 55) verdict = "Suggested focus: your weakest topics, below";
+    else if (capacity >= needed) verdict = "Suggested focus: a steady plan on your weakest topics";
+    else verdict = "Suggested focus: check whether your hours fit this window";
 
     rows.sort(function (a, b) { return b.pri - a.pri; });
     rows.forEach(function (r, i) { r.level = i < 3 ? 1 : i < 6 ? 2 : 3; });
@@ -453,12 +455,12 @@
 
     root.appendChild(h("div", { class: "res-head" }, [
       h("div", null, [
-        h("h2", null, ["Your exam readiness"]),
-        h("p", null, ["Weighted by the published topic weights, you scored about " + score + "% today. With one question per topic, read it as a range."]),
+        h("h2", null, ["Your check result"]),
+        h("p", null, ["Weighted by the published topic weights, you scored " + score + "% on this check. With one question per topic, treat it as a rough signal, not a prediction."]),
         h("p", null, [h("b", null, ["Your time: "]), weeksLeft + " weeks at " + hpw + " hours is about " + capacity + " hours. You'd need around " + needed + " more to reach the 300 hours successful candidates report on average."]),
         h("p", null, [h("b", null, ["Your pace: "]), nSecs ? (avg + " seconds a question, against 90 on exam day." + (avg > PACE ? " Practise under a timer." : " Good.")) : "Not measured."])
       ]),
-      card("CFA® Level I", verdict, lo, hi, [
+      card("CFA® Level I", verdict, score, [
         ["Fix first", top[0].t.n],
         ["Next 20 hrs", split],
         ["Time left", weeksLeft + " weeks, " + capacity + " hours"]
@@ -487,7 +489,7 @@
     plan.appendChild(h("li", null, [h("b", null, ["Next 20 hours: "]), split + "."]));
     plan.appendChild(h("li", null, [h("b", null, ["Mocks: "]), S.ans.mocks === 0 ? "Book your first full mock within 2 weeks. Nothing tests readiness like a full sitting." : "Take another mock " + Math.max(2, Math.round(weeksLeft / 3)) + " weeks before the exam."]));
     plan.appendChild(h("li", null, [h("b", null, ["Every day: "]), "Five timed questions in the Cornerstone app, aiming for 90 seconds each."]));
-    plan.appendChild(h("li", null, [h("b", null, ["In 3 weeks: "]), "Retake this check to see your range move."]));
+    plan.appendChild(h("li", null, [h("b", null, ["In 3 weeks: "]), "Retake this check to see how your score changes."]));
     root.appendChild(h("div", { class: "res-block" }, [h("h3", null, ["Your plan for the weeks left"]), plan]));
 
     root.appendChild(capture({ exam: "CFA® Level I", verdict: verdict, lo: lo, hi: hi }));
