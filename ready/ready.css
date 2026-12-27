@@ -24,6 +24,7 @@
 .rc-list { list-style: none; margin: 0; padding: 0; font-size: var(--text-md); color: var(--color-ink-2); }
 .rc-list li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-xs) 0; border-top: 1px solid var(--color-rule); line-height: 1.4; }
 .rc-list b { color: var(--color-ink); font-weight: 700; }
+.rc-note { margin: var(--space-sm) 0 0; font-size: var(--text-xs); color: var(--color-muted); line-height: 1.4; }
 
 /* two doors */
 .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
@@ -129,3 +130,4 @@
 .compare thead .us { color: var(--color-ink); }
 .fact span { display: block; margin-top: var(--space-xs); line-height: 1.4; }
 @media (max-width: 40rem) { .ck-q { font-size: var(--text-xl); } .ck-timer { font-size: var(--text-sm); } }
+@media (max-width: 40rem) { .gap-map { font-size: var(--text-sm); } .gap-map th, .gap-map td { padding: var(--space-xs) 4px; } .gap-map .bar { min-width: 2.5rem; } }
